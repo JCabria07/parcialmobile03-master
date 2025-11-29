@@ -1,15 +1,48 @@
-<!-- home.page.html -->
 <ion-header>
-  <ion-toolbar>
+  <ion-toolbar color="primary">
     <ion-title>AR Demo</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <h2>Bienvenido</h2>
-  <p>Haz clic para abrir la experiencia de realidad aumentada.</p>
+<ion-content class="ion-padding home-content">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Bienvenido</ion-card-title>
+      <ion-card-subtitle>
+        Sube tu imagen al bucket <strong>ar-images</strong>
+      </ion-card-subtitle>
+    </ion-card-header>
 
-  <ion-button expand="block" (click)="openAR()">
-    Abrir AR
-  </ion-button>
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-label position="stacked">
+          <ion-icon name="image-outline"></ion-icon>
+          Seleccionar imagen
+        </ion-label>
+        <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+      </ion-item>
+
+      <!-- Botón subir con margen inferior -->
+      <ion-button expand="block" color="success" (click)="upload()" class="action-btn">
+        <ion-icon name="cloud-upload-outline" slot="start"></ion-icon>
+        Subir Imagen
+      </ion-button>
+
+      <div *ngIf="publicUrl" class="preview">
+        <p>Imagen subida correctamente:</p>
+        <img [src]="publicUrl" alt="Imagen subida" />
+      </div>
+
+      
+      <ion-button expand="block" color="tertiary" (click)="openAR()" class="action-btn">
+        <ion-icon name="cube-outline" slot="start"></ion-icon>
+        Abrir AR
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
 </ion-content>
+
+<ion-button expand="block" color="danger" (click)="logout()" class="action-btn">
+  <ion-icon name="log-out-outline" slot="start"></ion-icon>
+  Cerrar sesión
+</ion-button>

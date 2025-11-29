@@ -28,5 +28,6 @@ import { environment } from '../environments/environment';
     provideAuth(() => getAuth())
   ],
   bootstrap: [AppComponent],
+  
 })
 export class AppModule {}

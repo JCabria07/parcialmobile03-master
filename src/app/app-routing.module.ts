@@ -1,10 +1,12 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { AuthGuard } from './guards/auth-guard';
 
 const routes: Routes = [
   {
     path: 'home',
-    loadChildren: () => import('./home/home.module').then( m => m.HomePageModule)
+    loadChildren: () => import('./home/home.module').then( m => m.HomePageModule),
+    canActivate: [AuthGuard]
   },
   {
     path: '',
@@ -14,7 +16,8 @@ const routes: Routes = [
   
   {
     path: 'ar.page',
-    loadChildren: () => import('./pages/ar/ar.module').then( m => m.ARPageModule)
+    loadChildren: () => import('./pages/ar/ar.module').then( m => m.ARPageModule),
+    canActivate: [AuthGuard]
   },
   {
     path: 'login',

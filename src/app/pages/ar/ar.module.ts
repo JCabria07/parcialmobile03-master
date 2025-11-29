@@ -1,11 +1,10 @@
-import { NgModule } from '@angular/core';
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 import { IonicModule } from '@ionic/angular';
 
 import { ARPageRoutingModule } from './ar-routing.module';
-
 import { ArPage } from './ar.page';
 
 @NgModule({
@@ -15,6 +14,7 @@ import { ArPage } from './ar.page';
     IonicModule,
     ARPageRoutingModule
   ],
-  declarations: [ArPage]
+  declarations: [ArPage],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]   
 })
 export class ARPageModule {}

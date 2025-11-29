@@ -26,8 +26,7 @@ export class SupabaseService {
   }
 
   // Obtener URL pública de la imagen
-  getPublicUrl(path: string) {
-    const { data } = this.supabase.storage.from('ar-images').getPublicUrl(path);
-    return data.publicUrl;
-  }
+ getPublicUrl(path: string): string {
+  const { data } = this.supabase.storage.from('ar-images').getPublicUrl(path);
+  return data.publicUrl; }
 }
